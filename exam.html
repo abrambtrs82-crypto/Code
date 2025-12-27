@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحة الامتحان</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <h2>الامتحان</h2>
+    <a href="index.html" class="start-btn">العودة للدروس</a>
+  </nav>
+
+  <main class="container">
+
+    <h2>اختر الدرس للامتحان</h2>
+    <select id="examLesson"></select>
+    <p>مدة الامتحان: 30 دقيقة</p>
+    <button id="startExamBtn">ابدأ الامتحان</button>
+
+    <div id="examContent" class="exam-content" style="display:none;">
+      <div id="timer">30:00</div>
+      <div id="questionsContainer"></div>
+      <button id="submitExam">إرسال الإجابات</button>
+    </div>
+
+  </main>
+
+  <!-- رابط JS بعد تحميل الصفحة -->
+  <script src="exam.js"></script>
+</body>
+</html>

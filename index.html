@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>الحث الكهرومغناطيسي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f3f4f6;
+      color: #1f2937;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .navbar {
+      background: #2563eb;
+      color: white;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(to right, #3b82f6, #1e40af);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    #searchLesson {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .lesson-list li {
+      list-style: none;
+      margin: 10px 0;
+    }
+
+    .lesson-list a {
+      text-decoration: none;
+      color: #2563eb;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px;
+      border-radius: 8px;
+      transition: background 0.3s, color 0.3s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .lesson-list a:hover {
+      background: #2563eb;
+      color: white;
+      transform: translateX(5px);
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .add-lesson input,
+    .add-lesson textarea {
+      width: 100%;
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    footer {
+      background: #2563eb;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+
+    /* Dark Mode */
+    body.dark {
+      background: #111827;
+      color: white;
+    }
+    body.dark .navbar {
+      background: #1e3a8a;
+    }
+    body.dark .card {
+      background: #1f2937;
+    }
+    body.dark .lesson-list a {
+      color: #93c5fd;
+    }
+    body.dark .lesson-list a:hover {
+      background: #93c5fd;
+      color: #111827;
+    }
+    body.dark #searchLesson {
+      background: #1f2937;
+      color: white;
+      border: 1px solid #6b7280;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <h2>الحث الكهرومغناطيسي</h2>
+    <button id="toggleMode">وضع داكن</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>مرحبًا بك</h1>
+    <p>شرح قانون فاراداي – لنز – الحث الذاتي – الحث المتبادل</p>
+  </section>
+
+  <!-- Container -->
+  <div class="container">
+    <!-- بحث عن درس -->
+    <input type="text" id="searchLesson" placeholder="ابحث عن درس...">
+
+    <!-- قائمة الدروس -->
+    <h2>قائمة الدروس</h2>
+    <ul class="lesson-list">
+      <li><a data-lesson="faraday"><img src="faraday-icon.png" style="width:20px;">قانون فاراداي</a></li>
+      <li><a data-lesson="lenz"><img src="lenz-icon.png" style="width:20px;">قاعدة لنز</a></li>
+      <li><a data-lesson="self"><img src="self-icon.png" style="width:20px;">الحث الذاتي</a></li>
+      <li><a data-lesson="mutual"><img src="mutual-icon.png" style="width:20px;">الحث المتبادل</a></li>
+    </ul>
+
+    <!-- عرض الدرس -->
+    <div id="lessonContent"></div>
+
+    <!-- إضافة درس جديد -->
+    <section class="add-lesson">
+      <h2>إضافة درس جديد</h2>
+      <input id="newTitle" placeholder="عنوان الدرس">
+      <textarea id="newText" placeholder="محتوى الدرس"></textarea>
+      <input id="newImage" placeholder="رابط صورة (اختياري)">
+      <button id="addLessonBtn">إضافة</button>
+    </section>
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة © 2025
+  </footer>
+
+  <script>
+    const lessons = {
+      faraday: { title: "قانون فاراداي", text: "القوة الدافعة الكهربية المستحثة تتناسب طرديًا مع معدل التغير في الفيض المغناطيسي.", image: "faraday-icon.png" },
+      lenz: { title: "قاعدة لنز", text: "اتجاه التيار المستحث يعاكس التغير المسبب له.", image: "lenz-icon.png" },
+      self: { title: "الحث الذاتي", text: "تولد قوة دافعة مستحثة في نفس الملف عند تغير شدة التيار.", image: "self-icon.png" },
+      mutual: { title: "الحث المتبادل", text: "تولد قوة دافعة مستحثة في ملف نتيجة تغير التيار في ملف آخر قريب.", image: "mutual-icon.png" }
+    };
+
+    const lessonContent = document.getElementById("lessonContent");
+
+    // عرض درس عند الضغط
+    document.querySelectorAll(".lesson-list a").forEach(link => {
+      link.onclick = () => {
+        const key = link.dataset.lesson;
+        lessonContent.innerHTML = `
+          <div class="card">
+            <h3>${lessons[key].title}</h3>
+            ${lessons[key].image ? `<img src="${lessons[key].image}" style="max-width:100%;border-radius:10px;">` : ""}
+            <p>${lessons[key].text}</p>
+          </div>
+        `;
+      };
+    });
+
+    // إضافة درس جديد
+    document.getElementById("addLessonBtn").onclick = () => {
+      const title = newTitle.value;
+      const text = newText.value;
+      const image = newImage.value;
+
+      if (!title || !text) return;
+
+      const id = "lesson" + Date.now();
+      lessons[id] = { title, text, image };
+
+      const li = document.createElement("li");
+      li.innerHTML = `<a data-lesson="${id}">${title}</a>`;
+      document.querySelector(".lesson-list").appendChild(li);
+
+      li.querySelector("a").onclick = () => {
+        lessonContent.innerHTML = `
+          <div class="card">
+            <h3>${title}</h3>
+            ${image ? `<img src="${image}" style="max-width:100%;border-radius:10px;">` : ""}
+            <p>${text}</p>
+          </div>
+        `;
+      };
+
+      newTitle.value = "";
+      newText.value = "";
+      newImage.value = "";
+    };
+
+    // البحث عن درس
+    document.getElementById("searchLesson").addEventListener("input", function() {
+      const filter = this.value.toLowerCase();
+      document.querySelectorAll(".lesson-list li").forEach(li => {
+        const text = li.innerText.toLowerCase();
+        li.style.display = text.includes(filter) ? "" : "none";
+      });
+    });
+
+    // زر الوضع الداكن
+    document.getElementById("toggleMode").onclick = () => {
+      document.body.classList.toggle("dark");
+    };
+  </script>
+</body>
+</html>
+<a href="exam.html" class="start-btn">اذهب إلى الامتحان</a>

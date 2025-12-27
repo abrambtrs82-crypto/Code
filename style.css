@@ -1,0 +1,213 @@
+/* ----- القاعدة الأساسية ----- */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  margin: 0;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ----- Navbar ----- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2563eb;
+  color: white;
+  padding: 10px 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar select, .navbar button {
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.navbar button:hover, .navbar select:hover {
+  background-color: #3b82f6;
+  color: white;
+}
+
+/* ----- Hero Section ----- */
+.hero {
+  background: linear-gradient(to right, #3b82f6, #1e40af);
+  color: white;
+  text-align: center;
+  padding: 50px 20px;
+  border-radius: 0 0 20px 20px;
+}
+
+.start-btn {
+  display: inline-block;
+  background-color: white;
+  color: #1e40af;
+  padding: 10px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  margin-top: 20px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.start-btn:hover {
+  background-color: #e5e7eb;
+}
+
+/* ----- البطاقات ----- */
+.card {
+  background-color: white;
+  margin: 20px 0;
+  padding: 20px;
+  border-radius: 15px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s, opacity 0.3s;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.5s forwards;
+}
+
+.card.reverse {
+  flex-direction: row-reverse;
+}
+
+.card img {
+  width: 200px;
+  border-radius: 10px;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ----- الكود ----- */
+.code {
+  font-family: monospace;
+  background-color: #e5e7eb;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+/* ----- الجدول ----- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table, th, td {
+  border: 1px solid #9ca3af;
+  text-align: center;
+  padding: 10px;
+}
+
+/* ----- Footer ----- */
+footer {
+  background-color: #2563eb;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ----- الوضع الداكن ----- */
+body.dark {
+  background-color: #111827;
+  color: white;
+}
+body.dark .navbar {
+  background-color: #1e3a8a;
+}
+body.dark .card {
+  background-color: #1f2937;
+}
+body.dark .code {
+  background-color: #374151;
+}
+body.dark table, body.dark th, body.dark td {
+  border-color: #6b7280;
+}
+
+/* ----- قائمة الدروس ----- */
+.lesson-list {
+  list-style: none;
+  padding: 0;
+}
+.lesson-list li {
+  margin: 10px 0;
+}
+.lesson-list a {
+  text-decoration: none;
+  color: #2563eb;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s, transform 0.2s, box-shadow 0.3s;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.lesson-list a:hover {
+  background: #2563eb;
+  color: white;
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+body.dark .lesson-list a {
+  color: #93c5fd;
+}
+body.dark .lesson-list a:hover {
+  background: #93c5fd;
+  color: #111827;
+}
+
+/* ----- إضافة درس جديد ----- */
+.add-lesson {
+  margin-top: 30px;
+  padding: 20px;
+  background: linear-gradient(145deg, #fef3c7, #fde68a);
+  border-radius: 10px;
+}
+.add-lesson input, 
+.add-lesson textarea, 
+.add-lesson button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #d1d5db;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.add-lesson input:focus, .add-lesson textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 5px #2563eb;
+}
+body.dark .add-lesson {
+  background: linear-gradient(145deg, #1f2937, #374151);
+}
+body.dark .add-lesson input, body.dark .add-lesson textarea, body.dark .add-lesson button {
+  background-color: #374151;
+  color: white;
+  border-color: #6b7280;
+}
+
+/* ----- Responsive ----- */
+@media screen and (max-width: 768px) {
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .card img {
+    width: 100%;
+  }
+}
